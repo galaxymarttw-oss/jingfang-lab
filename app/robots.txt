@@ -1,0 +1,87 @@
+# 經方研習室 · 我把中醫玩活了
+# Designed & Developed by 朱貞佑 Chen Yu Chu PMP, ACP
+
+User-agent: *
+Allow: /
+# 靜態單頁應用，內容全部在 index.html 內，無需排除路徑
+Disallow: /shots/
+Disallow: /data/
+
+# ── 傳統搜尋引擎 ──
+User-agent: Googlebot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# ── AI 檢索爬蟲（全部放行，讓內容能被 AI 引用）──
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: DeepSeek-Bot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: QwenBot
+Allow: /
+
+User-agent: ErnieBot
+Allow: /
+
+User-agent: BaiduSpider-AI
+Allow: /
+
+User-agent: TencentAIspider
+Allow: /
+
+User-agent: MoonshotBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://jingfang-classic-lab.app.workbuddy.host/sitemap.xml?sharecode=PETC3VUOLA

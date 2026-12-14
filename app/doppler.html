@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理學解密：為什麼脈象可以聽？ · 經方研習室</title>
+<meta name="description" content="從都卜勒效應解釋脈音的物理學基礎：血管擴張則頻率上升、收縮則頻率下降。你現在聽到的脈音，是基於血流動力學的都卜勒頻移模型生成的。">
+<style>
+  :root {
+    --paper: #FBF8F2;
+    --paper-2: #FFFFFF;
+    --ink: #2C2C2A;
+    --ink-2: #5F5E5A;
+    --ink-3: #888780;
+    --line: #E3DFD4;
+    --line-2: #D3D1C7;
+    --seal: #993C1D;
+    --seal-soft: #FAECE7;
+    --ok: #3B6D11;
+    --warn: #854F0B;
+    --azure: #2C5578;
+    --azure-soft: #E2ECF4;
+    --jade: #2F6B57;
+    --jade-soft: #E2EFE9;
+    --font-serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+    --font-sans: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1A1917;
+      --paper-2: #232220;
+      --ink: #F1EFE8;
+      --ink-2: #C8C6BE;
+      --ink-3: #95938C;
+      --line: #383630;
+      --line-2: #4A4842;
+      --seal: #F0997B;
+      --seal-soft: #3A2418;
+      --ok: #97C459;
+      --warn: #EF9F27;
+      --azure: #8FB8DC;
+      --azure-soft: #1C2C3A;
+      --jade: #7FC7AB;
+      --jade-soft: #1E3229;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 20px 80px;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.72;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  h1 { font-family: var(--font-serif); font-size: 24px; font-weight: 500; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--ink-3); font-size: 13px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .12em; color: var(--azure);
+    text-transform: uppercase; margin-bottom: 6px; font-family: var(--font-mono);
+  }
+
+  /* ── 結論卡 ── */
+  .thesis {
+    margin: 22px 0 30px; padding: 18px 22px; border-radius: 12px;
+    background: var(--azure-soft); border-left: 4px solid var(--azure);
+  }
+  .thesis .quote {
+    font-family: var(--font-serif); font-size: 17px; line-height: 1.65; color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .thesis .src { font-size: 12.5px; color: var(--ink-3); }
+
+  /* ── 章節 ── */
+  h2.sec {
+    font-family: var(--font-serif); font-size: 18px; font-weight: 500;
+    margin: 38px 0 4px; scroll-margin-top: 20px;
+  }
+  h2.sec .num {
+    font-family: var(--font-mono); font-size: 12px; color: var(--azure);
+    margin-right: 8px; vertical-align: 2px;
+  }
+  .lead { color: var(--ink-2); font-size: 13.5px; margin: 0 0 16px; max-width: 68ch; }
+
+  /* ── 動畫圖 ── */
+  .fig {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2);
+    padding: 18px 18px 14px; margin: 0 0 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .cap {
+    font-size: 12.5px; color: var(--ink-3); margin-top: 10px;
+    padding-top: 10px; border-top: 1px dashed var(--line-2); line-height: 1.7;
+  }
+  .cap b { color: var(--ink-2); font-weight: 500; }
+
+  /* SVG 配色 */
+  .vessel-fill { fill: var(--seal-soft); stroke: var(--seal); stroke-width: 2; }
+  .vessel-dilated { fill: var(--seal-soft); stroke: var(--seal); stroke-width: 2; }
+  .flow { stroke: var(--seal); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .wave { stroke: var(--azure); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .wave-dim { stroke: var(--line-2); stroke-width: 1.5; fill: none; }
+  .emitter { fill: var(--azure); }
+  .observer { fill: var(--jade); }
+  .label { font-family: var(--font-sans); font-size: 12px; fill: var(--ink-2); }
+  .label-sm { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-3); }
+  .label-big { font-family: var(--font-serif); font-size: 15px; fill: var(--ink); }
+  .freq-up { fill: var(--seal); font-family: var(--font-mono); font-size: 13px; }
+  .freq-down { fill: var(--azure); font-family: var(--font-mono); font-size: 13px; }
+
+  /* ── 動畫 ── */
+  @keyframes emit { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(150px); opacity: 0; } }
+  @keyframes dbl { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.6); } }
+  @keyframes dbl2 { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(0.68); } }
+  @keyframes pulseRing { 0% { r: 10; opacity: .75; } 100% { r: 26; opacity: 0; } }
+  @keyframes dashMove { to { stroke-dashoffset: -60; } }
+  @keyframes slideWave { to { transform: translateX(-30px); } }
+
+  .emitter-1 { animation: emit 1.6s linear infinite; }
+  .emitter-2 { animation: emit 1.6s linear infinite .8s; }
+  .emitter-3 { animation: emit 1.6s linear infinite .4s; }
+  /* SVG <g> 的 transform-origin 需以 CSS 指定（transform-box: fill-box 讓百分比相對自身） */
+  .expand { animation: dbl 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .contract { animation: dbl2 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ring { animation: pulseRing 1.6s ease-out infinite; }
+  .ring2 { animation: pulseRing 1.6s ease-out infinite .8s; }
+  .flowline { stroke-dasharray: 6 8; animation: dashMove 1.1s linear infinite; }
+  .waveslide { animation: slideWave 1.4s linear infinite; }
+
+  /* ── 對照表 ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0 6px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--ink-3); font-size: 12px; background: var(--paper-2); }
+  tbody tr:hover { background: var(--paper-2); }
+  td code, code {
+    font-family: var(--font-mono); font-size: 12px; background: var(--paper-2);
+    padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line);
+  }
+  .tbl-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: var(--paper-2); }
+
+  /* 「從物理量到聽覺」對照表：
+     合成參數欄原本寬 190px，內容卻只有 <code>bpm</code> 這類短碼，
+     導致「合成參數」與「臨床語意」兩欄之間留出大片空白。
+     改用固定表格佈局 + colgroup，並收窄左右內距，讓兩欄相鄰。 */
+  table.tight { table-layout: fixed; width: 100%; min-width: 660px; }
+  table.tight th, table.tight td { padding: 8px 9px; }
+  table.tight td:first-child { white-space: nowrap; }
+  table.tight code { font-size: 11.5px; padding: 1px 4px; }
+
+  /* ── 對照組 ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+  .cmp-card {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); padding: 14px 16px;
+  }
+  .cmp-card h4 { font-family: var(--font-serif); font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+  .cmp-card .tagline { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; }
+  .cmp-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
+  .cmp-card li { margin-bottom: 4px; }
+  .cmp-card .tone-up { color: var(--seal); font-weight: 600; }
+  .cmp-card .tone-down { color: var(--azure); font-weight: 600; }
+
+  /* ── 參數對照 ── */
+  .param-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .param {
+    border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); padding: 11px 13px;
+  }
+  .param .k { font-family: var(--font-mono); font-size: 11.5px; color: var(--azure); }
+  .param .v { font-family: var(--font-serif); font-size: 14px; margin: 3px 0 2px; }
+  .param .d { font-size: 11.5px; color: var(--ink-3); line-height: 1.55; }
+
+  /* ── 界線 ── */
+  .caveat {
+    margin: 34px 0 0; padding: 14px 17px; border-radius: 11px;
+    background: var(--seal-soft); border-left: 3px solid var(--seal);
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.75;
+  }
+  .caveat b { color: var(--seal); font-weight: 600; }
+
+  /* ── 錨點導覽 ── */
+  .toc { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 26px; }
+  .toc a {
+    font-size: 12.5px; padding: 5px 11px; border-radius: 20px;
+    border: 1px solid var(--line-2); color: var(--ink-2); text-decoration: none;
+    background: var(--paper-2); transition: .15s;
+  }
+  .toc a:hover { border-color: var(--azure); color: var(--azure); }
+
+  footer {
+    margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--ink-3); font-size: 12px; line-height: 1.8;
+  }
+  footer a { color: var(--ink-2); }
+  .backlink { color: var(--seal); text-decoration: none; }
+  .backlink:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+<style id="liubai-layer">
+/* ═══ LIUBAI:START 留白與流暢層 ═══ */
+
+/* ── 共通：行氣與節奏 ────────────────────────────── */
+html { scroll-behavior: smooth; }
+body { line-height: 1.88; letter-spacing: .012em; }
+h1, h2, h3, h4 { letter-spacing: .055em; }
+p { text-wrap: pretty; }
+@keyframes liubaiFade {
+  from { opacity: 0; transform: translateY(9px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ── 都卜勒科普 ──────────────────────────────────── */
+body { padding: 56px 24px 136px; }
+.wrap { max-width: 880px; }
+h1 { font-size: 27px; margin-bottom: 14px; letter-spacing: .09em; }
+.eyebrow { color: var(--ink-3); letter-spacing: .26em; margin-bottom: 16px; }
+
+/* 藍底結論卡 → 紙上引文；藍色只留給 SVG 波形（功能辨識用） */
+.thesis {
+  margin: 44px 0 52px; padding: 24px 0 22px 24px;
+  background: transparent; border-left: 1px solid var(--line-2); border-radius: 0;
+}
+.thesis .quote { font-size: 19px; line-height: 2; margin-bottom: 16px; }
+.thesis .src { line-height: 1.95; }
+.toc { gap: 10px; margin: 0 0 44px; }
+.toc a { padding: 9px 17px; transition: color .3s ease, border-color .3s ease, background .3s ease; }
+
+h2.sec { margin: 64px 0 18px; font-size: 20px; letter-spacing: .09em; }
+h2.sec .num { color: var(--seal); }
+.lead { max-width: 66ch; line-height: 2; margin-bottom: 30px; }
+.fig { padding: 28px 30px 24px; margin-bottom: 22px; box-shadow: none; border-radius: 8px; }
+.cap { margin-top: 20px; padding-top: 20px; line-height: 1.95; }
+
+th, td { padding: 14px 16px; line-height: 1.85; }
+.tbl-wrap { border-radius: 8px; }
+.param-grid { gap: 20px; }
+.param { padding: 18px 20px; border-radius: 8px; }
+.compare { gap: 24px; }
+.cmp-card { padding: 24px 26px; border-radius: 8px; }
+.caveat {
+  margin: 48px 0 0; padding: 20px 0 18px 22px; border-radius: 0;
+  background: transparent; border-left: 1px solid var(--line-2); line-height: 1.95;
+}
+footer { margin-top: 64px; padding-top: 26px; }
+.backlink { color: var(--seal); transition: color .3s ease; }
+
+/* ★ 修復：右上「回脈音試聽」的 .btn 在本頁完全沒有樣式，
+   退化成瀏覽器預設藍色底線連結，與宣紙／朱砂基調衝突。 */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ink-2); text-decoration: none;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  padding: 9px 18px; font-size: 12.5px; background: var(--paper-2);
+  transition: color .3s ease, border-color .3s ease, background .3s ease;
+}
+.btn:hover { color: var(--seal); border-color: var(--seal); }
+
+/* ═══ LIUBAI:END ═══ */
+</style>
+<!-- LINGER:START -->
+<style id="linger-css">
+/* ═══ 靈兒 Sprite｜懸浮吉祥物 ══════════════════════════════════════ */
+#linger-wrap {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  font-family: "Noto Serif TC", "Songti TC", "PingFang TC", serif;
+  -webkit-font-smoothing: antialiased;
+  /* 關鍵：整個懸浮層不吃事件。收起時的對話框仍佔 306×278 的空間，
+     若這裡是 auto，右下角一大塊「看不見的玻璃」會擋住底下的按鈕、抽屜與連結。
+     只讓兔子本體與展開後的對話框接收點擊，主頁面完全不受影響。 */
+  pointer-events: none;
+}
+/* 360 頁右下已有趴姿白兔，靈兒往上讓位 */
+#linger-wrap.lg-pano { bottom: 118px; transition: opacity .8s ease .2s; }
+body.pre-enter #linger-wrap.lg-pano { opacity: 0; }
+
+#linger-float { animation: lingerFloat 3s ease-in-out infinite; will-change: transform; pointer-events: none; }
+@keyframes lingerFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+#linger-bun {
+  position: relative; pointer-events: auto;
+  display: block; width: 84px; height: 88px; padding: 0; border: 0;
+  background: transparent; cursor: pointer; outline: none;
+  transition: transform .26s cubic-bezier(.2,.9,.3,1), filter .26s ease;
+  filter: drop-shadow(0 0 11px rgba(133,190,226,.62))
+          drop-shadow(0 0 26px rgba(133,190,226,.30))
+          drop-shadow(0 8px 15px rgba(40,70,95,.20));
+}
+#linger-bun img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#linger-bun:hover, #linger-bun:focus-visible { transform: scale(1.09); }
+#linger-bun:active { transform: scale(.97); }
+#linger-bun::after {
+  content: ''; position: absolute; z-index: -1; left: 4px; top: 26px;
+  width: 76px; height: 46px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(150,203,235,.26), transparent 70%);
+  filter: blur(7px); pointer-events: none;
+}
+/* 答對：開心跳躍；答錯：輕輕搖頭 */
+#linger-bun.lg-jump { animation: lgJump .82s cubic-bezier(.25,.8,.3,1) 1; }
+#linger-bun.lg-shake { animation: lgShake .78s ease-in-out 1; }
+/* 全程不旋轉、不翻滾：答對純上下跳，答錯輕輕左右晃 */
+@keyframes lgJump {
+  0%,100% { transform: translateY(0); }
+  24%     { transform: translateY(-17px); }
+  48%     { transform: translateY(-3px); }
+  72%     { transform: translateY(-11px); }
+}
+@keyframes lgShake {
+  0%,100% { transform: translateX(0); }
+  18%     { transform: translateX(-6px); }
+  40%     { transform: translateX(6px); }
+  62%     { transform: translateX(-4px); }
+  82%     { transform: translateX(2px); }
+}
+#linger-bun.lg-good { filter: drop-shadow(0 0 14px rgba(226,177,88,.72)) drop-shadow(0 0 30px rgba(226,177,88,.32)); }
+
+/* 宣紙對話框 */
+#linger-card {
+  position: relative; width: min(306px, calc(100vw - 40px));
+  box-sizing: border-box; padding: 0 0 12px;
+  color: #3B352C; border: 1px solid rgba(150,126,92,.34); border-radius: 8px;
+  background-color: #FBF6EA;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(146,122,88,.030) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 16% 18%, rgba(255,255,255,.78), transparent 46%),
+    radial-gradient(circle at 86% 84%, rgba(190,166,124,.13), transparent 52%);
+  box-shadow: 0 16px 44px rgba(48,42,32,.20), 0 2px 8px rgba(48,42,32,.08) inset;
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.965); transform-origin: 100% 100%;
+  pointer-events: none;
+  transition: opacity .32s ease, transform .38s cubic-bezier(.2,.9,.3,1), visibility 0s linear .38s;
+  overflow: visible;
+}
+#linger-wrap.lg-show #linger-card {
+  opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+  transition: opacity .32s ease, transform .38s cubic-bezier(.2,.9,.3,1), visibility 0s;
+}
+#linger-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; opacity: .5;
+  background-image:
+    radial-gradient(circle at 12% 62%, rgba(160,136,100,.16) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 26%, rgba(160,136,100,.13) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 88%, rgba(160,136,100,.12) 0 1px, transparent 1.6px);
+  background-size: 37px 41px, 53px 47px, 61px 59px;
+}
+#linger-card::after {
+  content: ''; position: absolute; right: 21px; bottom: -13px;
+  width: 17px; height: 17px; transform: rotate(45deg);
+  background: #F8F2E4; border-right: 1px solid rgba(150,126,92,.34);
+  border-bottom: 1px solid rgba(150,126,92,.34);
+}
+.lg-head {
+  position: relative; display: flex; align-items: center; gap: 9px;
+  padding: 13px 14px 11px; border-bottom: 1px solid rgba(150,126,92,.24);
+}
+.lg-seal {
+  width: 26px; height: 26px; flex: none; border-radius: 4px;
+  background: #A8503F; color: #FFF7E9; font-size: 12px; line-height: 26px;
+  text-align: center; letter-spacing: 0; box-shadow: 0 1px 3px rgba(120,60,45,.28);
+}
+.lg-name { font-size: 15px; font-weight: 600; letter-spacing: .06em; color: #4A4136; }
+.lg-en { font-size: 10.5px; letter-spacing: .16em; color: #9A8B74; margin-left: -3px; }
+.lg-close {
+  margin-left: auto; width: 24px; height: 24px; flex: none; cursor: pointer;
+  border: 0; background: transparent; color: #9A8B74; font-size: 19px; line-height: 1;
+  border-radius: 50%; transition: background .2s, color .2s;
+}
+.lg-close:hover { background: rgba(150,126,92,.13); color: #4A4136; }
+.lg-body { position: relative; display: flex; gap: 11px; padding: 16px 16px 12px; align-items: flex-start; }
+.lg-mini {
+  width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden;
+  border: 1px solid rgba(150,126,92,.30); background: #F3EDE0;
+  box-shadow: 0 0 0 3px rgba(146,198,228,.16);
+}
+.lg-mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 21%; }
+#linger-line {
+  margin: 1px 0 0; font-size: 14px; line-height: 1.92; letter-spacing: .035em;
+  color: #463E33; min-height: 52px;
+  animation: lgLineIn .4s ease both;
+}
+@keyframes lgLineIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.lg-foot {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  padding: 0 14px 2px; flex-wrap: wrap;
+}
+.lg-tag { font-size: 10.5px; letter-spacing: .08em; color: #A2927A; margin-right: auto; white-space: nowrap; }
+.lg-btn {
+  border: 1px solid rgba(150,126,92,.36); background: rgba(255,255,255,.42);
+  color: #6A5C48; font-size: 11px; letter-spacing: .08em; padding: 5px 10px;
+  border-radius: 999px; cursor: pointer; white-space: nowrap;
+  transition: background .2s, border-color .2s;
+}
+.lg-btn:hover { background: #FFF9EE; border-color: #A8503F; color: #A8503F; }
+.lg-btn[hidden] { display: none; }
+#linger-card.lg-good { border-color: rgba(196,146,63,.62); box-shadow: 0 16px 44px rgba(120,86,32,.22); }
+#linger-card.lg-bad  { border-color: rgba(108,152,178,.62); box-shadow: 0 16px 44px rgba(48,88,116,.22); }
+.lg-mood { display: none; font-size: 11px; letter-spacing: .1em; margin: 0 16px 10px; }
+#linger-card.lg-good .lg-mood, #linger-card.lg-bad .lg-mood { display: block; }
+#linger-card.lg-good .lg-mood { color: #A8792C; }
+#linger-card.lg-bad .lg-mood { color: #4C7E9C; }
+
+@media (max-width: 600px) {
+  #linger-wrap { right: 12px; bottom: 12px; }
+  #linger-wrap.lg-pano { bottom: 104px; }
+  #linger-bun { width: 68px; height: 72px; }
+  #linger-card { width: min(288px, calc(100vw - 30px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #linger-float { animation: none; }
+  #linger-bun.lg-jump, #linger-bun.lg-shake { animation: none; }
+}
+</style>
+<!-- LINGER:END -->
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="eyebrow">Doppler Shift Model</div>
+      <h1>物理學解密：為什麼脈象可以聽？</h1>
+      <div class="sub">都卜勒效應 × 血流動力學 × 28 脈合成模型</div>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="./pulse.html" id="backLink">← 回脈音試聽</a>
+    </div>
+  </div>
+
+  <div class="thesis">
+    <div class="quote">
+      你現在聽到的聲音，是基於血流動力學的<b>都卜勒頻移模型</b>生成的。
+    </div>
+    <div class="src">
+      血管壁在血流中被「拉過」時，反射回來的聲波會產生頻率偏移；
+      偏移的方向與大小，取決於血流速度相對於聲源與接收器的相對運動。
+      本頁把這個模型拆開來看——它不是比喻，而是本站脈音合成實際採用的物理框架。
+    </div>
+  </div>
+
+  <div class="toc">
+    <a href="#s1">一、都卜勒效應</a>
+    <a href="#s2">二、血管擴張與收縮</a>
+    <a href="#s3">三、從物理量到聽覺</a>
+    <a href="#s4">四、合成參數對照</a>
+    <a href="#s5">五、波形即證據</a>
+    <a href="#s6">六、界線說明</a>
+  </div>
+
+  <!-- ══ 一、都卜勒效應 ══ -->
+  <h2 class="sec" id="s1"><span class="num">01</span>都卜勒效應：為什麼速度會改變音高</h2>
+  <p class="lead">
+    1842 年，克里斯蒂安·都卜勒發現：聲源相對觀察者運動時，觀察者接收到的頻率會偏移。
+    救護車遠去時警笛變低沉，就是最日常的例子。這個物理效應，正是把「血流速度」轉譯為「音高」的橋樑。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 840 260" role="img" aria-label="都卜勒效應示意：波源移動時，接收者測得的波長縮短或延長">
+      <!-- 靜態基準：波源靜止 -->
+      <g transform="translate(0,0)">
+        <text class="label" x="20" y="24">波源靜止（相對觀察者）</text>
+        <g transform="translate(30,52)">
+          <circle class="emitter" cx="0" cy="0" r="8"/>
+          <text class="label-sm" x="-4" y="24">源</text>
+          <!-- 波前：圓心在波源，向觀察者方向凸出（等相位面） -->
+          <g class="waveslide">
+            <path class="wave-dim" d="M66,-26 A26,26 0 0 0 66,26"/>
+            <path class="wave" d="M66,-26 A26,26 0 0 0 66,26" opacity=".55"/>
+            <path class="wave" d="M96,-26 A26,26 0 0 0 96,26" opacity=".8"/>
+            <path class="wave-dim" d="M126,-26 A26,26 0 0 0 126,26"/>
+          </g>
+          <circle class="observer" cx="330" cy="0" r="9"/>
+          <text class="label-sm" x="316" y="26">測</text>
+          <text class="label" x="356" y="4">f = f₀（無偏移）</text>
+        </g>
+      </g>
+
+      <!-- 下方：波源靠近 -->
+      <g transform="translate(0,128)">
+        <text class="label" x="20" y="24">波源朝觀察者移動（血管擴張期，收縮壓高）</text>
+        <g transform="translate(30,52)">
+          <circle class="emitter" cx="0" cy="0" r="8"/>
+          <text class="label-sm" x="-4" y="24">源</text>
+          <!-- 前方波前壓縮（間距變小）→ 頻率升 -->
+          <path class="wave" d="M72,-26 A26,26 0 0 0 72,26"/>
+          <path class="wave" d="M88,-26 A26,26 0 0 0 88,26"/>
+          <path class="wave-dim" d="M124,-26 A26,26 0 0 0 124,26"/>
+          <path class="wave-dim" d="M140,-26 A26,26 0 0 0 140,26"/>
+          <circle class="observer" cx="330" cy="0" r="9"/>
+          <text class="label-sm" x="316" y="26">測</text>
+          <text class="freq-up" x="356" y="4">f = f₀ · c/(c−v) &gt; f₀</text>
+          <text class="label-sm" x="356" y="22">波長壓縮 → 頻率升高</text>
+        </g>
+      </g>
+
+      <!-- 下方：波源遠離 -->
+      <g transform="translate(0,232)">
+        <text class="label" x="20" y="24">波源遠離觀察者（血管收縮期，血流減速）</text>
+        <g transform="translate(30,52)">
+          <circle class="emitter" cx="0" cy="0" r="8"/>
+          <text class="label-sm" x="-4" y="24">源</text>
+          <!-- 波前拉長（間距變大）→ 頻率降 -->
+          <path class="wave-dim" d="M52,-26 A26,26 0 0 0 52,26"/>
+          <path class="wave-dim" d="M84,-26 A26,26 0 0 0 84,26"/>
+          <path class="wave" d="M136,-26 A26,26 0 0 0 136,26"/>
+          <path class="wave" d="M168,-26 A26,26 0 0 0 168,26"/>
+          <circle class="observer" cx="330" cy="0" r="9"/>
+          <text class="label-sm" x="316" y="26">測</text>
+          <text class="freq-down" x="356" y="4">f = f₀ · c/(c+v) &lt; f₀</text>
+          <text class="label-sm" x="356" y="22">波長拉長 → 頻率降低</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">
+      <b>都卜勒公式</b>：<code>f' = f₀ · c / (c ∓ v)</code>，
+      c 為聲速、v 為波源相對介質的速度。
+      分子固定、分母變化 → 頻率隨之升或降。
+      這就是為什麼「流速快」與「流速慢」在聽覺上可以完全分開。
+    </div>
+  </div>
+
+  <!-- ══ 二、血管擴張與收縮 ══ -->
+  <h2 class="sec" id="s2"><span class="num">02</span>血管擴張與收縮：同一顆心臟的兩個相</h2>
+  <p class="lead">
+    心臟收縮時，動脈壁被血流「撐開」；心臟舒張時，動脈壁回縮。
+    對聲波來說，這相當於一個直線加速運動的聲源：靠近接收器時頻率升高，遠離時頻率降低。
+  </p>
+
+  <div class="fig">
+    <svg viewBox="0 0 840 300" role="img" aria-label="血管收縮與舒張時的血管直徑變化與都卜勒頻移對應">
+      <!-- 左：收縮期 -->
+      <g transform="translate(20,30)">
+        <text class="label-big" x="0" y="0">收縮期 · 血管擴張</text>
+        <text class="label-sm" x="0" y="18">systole：管壁外推 → 血流加速遠離</text>
+        <g transform="translate(0,40)">
+          <!-- 血管壁（擴張）—— 以 scaleY 動態呼吸，直接表現「管壁外推」 -->
+          <g class="expand" transform-origin="120px 68px">
+            <path class="vessel-dilated" d="M0,40 Q30,8 60,40 Q90,72 120,40 Q150,8 180,40 Q210,72 240,40 L240,96 Q210,128 180,96 Q150,64 120,96 Q90,128 60,96 Q30,64 0,96 Z"/>
+          </g>
+          <!-- 血流粒子（加速） -->
+          <circle class="flow-dot" cx="20" cy="68" r="3.4" fill="var(--seal)">
+            <animate attributeName="cx" from="10" to="240" dur="1.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="flow-dot" cx="60" cy="68" r="3.4" fill="var(--seal)">
+            <animate attributeName="cx" from="50" to="280" dur="1.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="flow-dot" cx="100" cy="68" r="3.4" fill="var(--seal)">
+            <animate attributeName="cx" from="90" to="320" dur="1.4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- 探頭 -->
+          <g transform="translate(120,152)">
+            <rect x="-16" y="0" width="32" height="22" rx="4" fill="var(--jade)"/>
+            <text class="label-sm" x="-8" y="36">探頭</text>
+            <circle class="ring" cx="0" cy="-4" r="10" fill="none" stroke="var(--jade)" stroke-width="1.6"/>
+          </g>
+          <!-- 頻率計 -->
+          <g transform="translate(0,214)">
+            <text class="freq-up" x="0" y="0">f ↑　高亢、尖銳</text>
+            <text class="label-sm" x="0" y="18">波長壓縮 → 頻移正偏移</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- 右：舒張期 -->
+      <g transform="translate(430,30)">
+        <text class="label-big" x="0" y="0">舒張期 · 血管回縮</text>
+        <text class="label-sm" x="0" y="18">diastole：管壁回縮 → 血流減速靠近</text>
+        <g transform="translate(0,40)">
+          <!-- 血管壁（收縮）—— 上下收窄動態 -->
+          <g class="contract" transform-origin="120px 68px">
+            <path class="vessel-fill" d="M0,50 Q30,30 60,50 Q90,70 120,50 Q150,30 180,50 Q210,70 240,50 L240,86 Q210,106 180,86 Q150,66 120,86 Q90,106 60,86 Q30,66 0,86 Z"/>
+          </g>
+          <!-- 血流粒子（減速） -->
+          <circle cx="20" cy="68" r="3.4" fill="var(--azure)">
+            <animate attributeName="cx" from="10" to="180" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="60" cy="68" r="3.4" fill="var(--azure)">
+            <animate attributeName="cx" from="50" to="260" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="100" cy="68" r="3.4" fill="var(--azure)">
+            <animate attributeName="cx" from="90" to="340" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <!-- 探頭 -->
+          <g transform="translate(120,152)">
+            <rect x="-16" y="0" width="32" height="22" rx="4" fill="var(--jade)"/>
+            <text class="label-sm" x="-8" y="36">探頭</text>
+            <circle class="ring2" cx="0" cy="-4" r="10" fill="none" stroke="var(--jade)" stroke-width="1.6"/>
+          </g>
+          <!-- 頻率計 -->
+          <g transform="translate(0,214)">
+            <text class="freq-down" x="0" y="0">f ↓　低沉、綿長</text>
+            <text class="label-sm" x="0" y="18">波長拉長 → 頻移負偏移</text>
+          </g>
+        </g>
+      </div>
+    </svg>
+    <div class="cap">
+      <b>關鍵直覺</b>：血管擴張時，聲源（血液）相對探頭是<b>遠離</b>方向運動 →
+      但因為血液持續往前流、而管壁向外推擠，前緣波前被壓縮 → 頻率上升。
+      收縮期管壁回縮，聲源相對探頭趨近 → 波前拉開 → 頻率下降。
+      兩者交替，就構成了中醫所說的「來盛去衰」——在本模型裡，是一次完整的頻率掃掠。
+    </div>
+  </div>
+
+  <!-- ══ 三、從物理量到聽覺 ══ -->
+  <h2 class="sec" id="s3"><span class="num">03</span>從物理量到聽覺：五層線索的對應</h2>
+  <p class="lead">
+    本站的脈音不是錄音，而是把《瀕湖脈學》的觸覺比喻轉譯成可聽的規則性。
+    每一層聽覺線索，都對應一個可量化的物理量。
+  </p>
+
+  <div class="tbl-wrap">
+    <table class="tight">
+      <colgroup>
+        <col style="width:88px"><col style="width:124px"><col style="width:132px"><col>
+      </colgroup>
+      <thead>
+        <tr><th>聽覺線索</th><th>物理量</th><th>合成參數</th><th>臨床語意</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>節律</b></td>
+          <td>心搏頻率</td>
+          <td><code>bpm</code></td>
+          <td>遲脈慢（一息不足四至）· 數脈快（一息五至以上）</td>
+        </tr>
+        <tr>
+          <td><b>深度</b></td>
+          <td>聲源與探頭距離</td>
+          <td><code>depth</code></td>
+          <td>浮脈輕淺高亮 · 沉脈低沉厚重（相當於都卜勒中的路徑差）</td>
+        </tr>
+        <tr>
+          <td><b>音色</b></td>
+          <td>基頻與泛音結構</td>
+          <td><code>tone</code> / <code>harmonics</code></td>
+          <td>弦脈緊（泛音多）· 洪脈闊大（基頻低而泛音豐）</td>
+        </tr>
+        <tr>
+          <td><b>質感：起音</b></td>
+          <td>瞬時頻移量</td>
+          <td><code>attack</code></td>
+          <td>實脈來勢猛（起音硬、頻率跳升快）· 濡脈浮而無力（起音軟）</td>
+        </tr>
+        <tr>
+          <td><b>質感：衰減</b></td>
+          <td>頻移回落速度</td>
+          <td><code>sustain</code></td>
+          <td>洪脈「去還衰」（頻率迅速回落）· 濡脈拖長</td>
+        </tr>
+        <tr>
+          <td><b>質感：摩擦</b></td>
+          <td>頻譜寬化（噪聲成分）</td>
+          <td><code>friction</code></td>
+          <td>澀脈沙啞（高頻散亂，似砂紙）</td>
+        </tr>
+        <tr>
+          <td><b>質感：滑動</b></td>
+          <td>連續頻率漂移</td>
+          <td><code>glide</code></td>
+          <td>滑脈「珠走盤」（音高連續上揚）</td>
+        </tr>
+        <tr>
+          <td><b>不規則</b></td>
+          <td>心搏間期變異</td>
+          <td><code>jitter</code></td>
+          <td>促脈（急數時止）· 結脈（缓時一止）· 代脈（定期歇止）</td>
+        </tr>
+        <tr>
+          <td><b>中空</b></td>
+          <td>空腔共鳴（諧波）</td>
+          <td><code>hollow</code></td>
+          <td>芤脈「外實內空」（如按鼓皮）</td>
+        </tr>
+        <tr>
+          <td><b>來盛去衰</b></td>
+          <td>收縮期振幅包絡</td>
+          <td><code>surge</code></td>
+          <td>洪脈「拍拍然、似波瀾」——振幅由弱漸強再漸弱</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cap">
+    <b>注意</b>：<code>attack</code> 與 <code>surge</code> 雖然都影響「來勢」，
+    但前者是頻率的<b>瞬時跳變</b>（都卜勒效應的時間尺度），
+    後者是<b>振幅包絡</b>（心室收縮歷程的時間尺度）。兩者疊加才構成「洪」的完整聽感。
+  </div>
+
+  <!-- ══ 四、對照 ══ -->
+  <h2 class="sec" id="s4"><span class="num">04</span>同一模型，兩種相反的聽感</h2>
+  <p class="lead">
+    洪脈與澀脈是《瀕湖脈學》中聽覺與觸覺描述最鮮明的兩類。
+    在本模型裡，它們分別代表頻移的不同側翼與頻譜的不同寬度。
+  </p>
+
+  <div class="compare">
+    <div class="cmp-card">
+      <h4>洪脈 <span class="tone-up">f ↑</span></h4>
+      <div class="tagline">來盛去衰，脈體闊大</div>
+      <ul>
+        <li><b>物理</b>：收縮壓高 → 血流加速度大 → 瞬時頻移量高</li>
+        <li><b>對位</b>：<code>attack</code> 0.88（起音極硬）、<code>surge</code> 0.85（來盛）、<code>sustain</code> 0.30（去衰快）</li>
+        <li><b>聽感</b>：拍一下就到頂、再迅速滑落，像浪打在寬闊的岸上</li>
+        <li><b>波形</b>：上升段佔 91%，下降段僅 5%</li>
+      </ul>
+    </div>
+    <div class="cmp-card">
+      <h4>澀脈 <span class="tone-down">f ≈，譜寬</span></h4>
+      <div class="tagline">往来艰涩，如轻刀刮竹</div>
+      <ul>
+        <li><b>物理</b>：血流阻力大 → 渦流與散射增加 → 頻譜寬化</li>
+        <li><b>對位</b>：<code>friction</code> 0.09（最高之一）、<code>jitter</code> 0.07、泛音數少（<code>harmonics</code> 2）</li>
+        <li><b>聽感</b>：沙、澀、有毛刺，像指腹划过粗糙的紙</li>
+        <li><b>波形</b>：粗糙度指標 0.167，全站最高</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fig" style="margin-top:18px">
+    <svg viewBox="0 0 840 200" role="img" aria-label="洪脈與澀脈的單拍波形對照">
+      <g transform="translate(20,16)">
+        <text class="label-big" x="0" y="0">洪 · 上升極快，下降極緩（實為陡升急降）</text>
+        <g transform="translate(0,10)">
+          <path class="flowline" d="M0,150 H800" stroke="var(--line-2)" stroke-dasharray="4 6" fill="none"/>
+          <path class="wave" d="M20,150 L60,20 L110,120 L180,145 L260,150 L800,150" stroke="var(--seal)" stroke-width="2.4"/>
+          <text class="freq-up" x="70" y="16">attack 0.88</text>
+          <text class="label-sm" x="120" y="36">來盛（surge 0.85）</text>
+          <text class="label-sm" x="200" y="132">去衰（sustain 0.30）</text>
+        </g>
+      </g>
+      <g transform="translate(20,118)">
+        <text class="label-big" x="0" y="0">澀 · 粗糙，帶有毛刺</text>
+        <g transform="translate(0,10)">
+          <path class="flowline" d="M0,60 H800" stroke="var(--line-2)" stroke-dasharray="4 6" fill="none"/>
+          <path class="wave" d="M20,58 L34,44 L44,66 L56,38 L68,60 L82,40 L94,62 L108,42 L122,58 L140,54 L300,57 L320,46 L332,64 L344,42 L356,60 L370,46 L384,58 L400,55 L520,58 L540,48 L552,62 L564,44 L576,58 L590,48 L604,60 L700,57 L800,58" stroke="var(--azure)" stroke-width="2.2"/>
+          <text class="freq-down" x="60" y="16">friction 0.09（帶通白噪）</text>
+          <text class="label-sm" x="240" y="16">毛刺＝高頻散亂成分</text>
+        </g>
+      </g>
+    </svg>
+    <div class="cap">
+      上圖為<b>示意</b>（實際每個脈象的波形都由其音檔實測包絡繪製，見下一節）。
+      洪脈的陡升急降對應「拍一下就到頂、去時就衰」；
+      澀脈的毛刺來自摩擦噪聲在時域上的散亂疊加。
+    </div>
+  </div>
+
+  <!-- ══ 五、波形即證據 ══ -->
+  <h2 class="sec" id="s5"><span class="num">05</span>波形即證據：看圖聽聲</h2>
+  <p class="lead">
+    本站脈音試聽頁的每個脈象旁都附有<b>由該音檔實測包絡繪製的動態波形圖</b>。
+    播放時波形同步走動——你看到的就是你聽到的。
+  </p>
+
+  <div class="param-grid" style="margin:14px 0 6px">
+    <div class="param">
+      <div class="k">rise</div>
+      <div class="v">上升段佔比</div>
+      <div class="d">值越接近 1，脈來越「硬、猛、一下就到頂」（洪 0.91）</div>
+    </div>
+    <div class="param">
+      <div class="k">fall</div>
+      <div class="v">下降段佔比</div>
+      <div class="d">值越小，去得越快（洪 0.05）；值大則綿長不去</div>
+    </div>
+    <div class="param">
+      <div class="k">peakPos</div>
+      <div class="v">峰值位置</div>
+      <div class="d">峰值在拍點的哪一側，反映是「先盛」還是「後盛」</div>
+    </div>
+    <div class="param">
+      <div class="k">crest</div>
+      <div class="v">峰銳度</div>
+      <div class="d">峰值 ÷ 平均振幅。越大＝敲擊感越強、越「有根」</div>
+    </div>
+    <div class="param">
+      <div class="k">rough</div>
+      <div class="v">粗糙度</div>
+      <div class="d">相鄰樣本差分均值 ÷ 峰值。澀脈 0.167 為全站最高</div>
+    </div>
+    <div class="param">
+      <div class="k">env</div>
+      <div class="v">400 點包絡</div>
+      <div class="d">整段音檔的實際振幅包絡，波形圖的繪製依據</div>
+    </div>
+  </div>
+
+  <div class="caveat" id="s6">
+    <b>界線說明</b>：本站脈音為<b>模型合成</b>，並非真實患者的超音波都卜勒診斷音檔。
+    臨床使用的都卜勒血流測量是把超聲波換能器贴在血管上，直接量測血流速度與頻移；
+    本站則是<b>聽覺化</b>的教學模型——把《瀕湖脈學》的觸覺比喻（浮、沉、遲、數…）
+    映射到可量化的聲學參數上，讓學習者建立「浮＝輕、沉＝重、澀＝沙、遲＝慢、數＝快」的聯結。
+    <br><br>
+    模型的價值在於<b>可解釋、可對照、可重現</b>：每一個聽感都能追溯到一個具體參數，
+    而參數又能追溯到原典的比喻。這不是臨床器材的替代，而是把診斷語言的內在結構攤開來看。
+  </div>
+
+  <footer>
+    <div>脈音合成：<code>scripts/make_pulse_audio.py</code>　波形抽取：<code>scripts/extract_pulse_wave.py</code></div>
+    <div style="margin-top:6px">都卜勒效應：Christian Doppler, 1842</div>
+    <div style="margin-top:9px"><a class="backlink" href="./pulse.html" id="backLink2">← 回到脈音試聽</a></div>
+    <div style="margin-top:12px">Copyright © 2026 朱貞佑 Chen Yu Chu. All Rights Reserved.</div>
+  </footer>
+</div>
+
+<script>
+/* 分享版 sharecode 傳遞（平台對不帶 sharecode 的網址回 403） */
+(function () {
+  if (typeof location === 'undefined' || typeof URLSearchParams === 'undefined') return;
+  var sp = new URLSearchParams(location.search).get('sharecode');
+  if (!sp) return;
+  ['backLink', 'backLink2'].forEach(function (id) {
+    var a = document.getElementById(id);
+    if (a) a.href = a.getAttribute('href') + '?sharecode=' + encodeURIComponent(sp);
+  });
+})();
+</script>
+<!-- LINGER-BODY:START -->
+<div id="linger-wrap" class="lg-pano-placeholder">
+  <section id="linger-card" role="dialog" aria-label="靈兒的話" aria-hidden="true">
+    <div class="lg-head">
+      <span class="lg-seal" aria-hidden="true">靈</span>
+      <span class="lg-name">🐇 靈兒 (Sprite)</span>
+      <span class="lg-en">SPRITE</span>
+      <button class="lg-close" id="linger-close" type="button" aria-label="關閉">×</button>
+    </div>
+    <div class="lg-body">
+      <div class="lg-mini"><img src="rabbit.png" alt=""></div>
+      <p id="linger-line" aria-live="polite"></p>
+    </div>
+    <div class="lg-mood" id="linger-mood"></div>
+    <div class="lg-foot">
+      <span class="lg-tag">百子櫃 · 搗藥中</span>
+      <button class="lg-btn" id="linger-next" type="button">再說一句</button>
+      <button class="lg-btn" id="linger-consult" type="button" hidden>循經問藥 →</button>
+    </div>
+  </section>
+  <div id="linger-float">
+    <button id="linger-bun" type="button" aria-label="靈兒，點我說句話">
+      <img src="rabbit.png" alt="靈兒 · 一隻在百子櫃裡搗藥的小白兔">
+    </button>
+  </div>
+</div>
+<script>
+/* ═══ 靈兒 Sprite｜對話與答題反饋（零外部依賴） ═══ */
+(function () {
+  var wrap = document.getElementById('linger-wrap');
+  if (!wrap) return;
+  /* 首頁用 iframe 內嵌 360° 全景；嵌入版不出現第二隻靈兒 */
+  if (/[?&]embed=1(?:&|$)/.test(location.search)) { wrap.remove(); return; }
+
+  var bun    = document.getElementById('linger-bun');
+  var card   = document.getElementById('linger-card');
+  var line   = document.getElementById('linger-line');
+  var mood   = document.getElementById('linger-mood');
+  var next   = document.getElementById('linger-next');
+  var closeB = document.getElementById('linger-close');
+  var consult= document.getElementById('linger-consult');
+  /* panorama 頁：讓位給既有右下角趴姿白兔 */
+  if (/panorama\.html/.test(location.pathname)) wrap.classList.add('lg-pano');
+  wrap.classList.remove('lg-pano-placeholder');
+
+  var LINES = [
+    '我是靈兒！今天想讀哪一卷經典？我陪你。',
+    '搗藥累了嗎？記得喝口水，休息一下喔。',
+    '傷寒論雖然難，但我們一句一句慢慢讀，總會懂的。',
+    '但願世間人長健，何愁架上藥生塵。願你今夜好夢。',
+    '這一只抽屜裝著桂枝，風一吹，整個書房都是暖的。',
+    '太陽病先看有汗、無汗，別急，我陪你慢慢辨。',
+    '我把藥臼擦乾淨了，等你回來再搗一味新的。',
+    '讀不下去了也沒關係，窗外的竹子也在發呆呢。',
+    '六經不是六道牆，是六扇門，推開哪一扇都算前進。',
+    '今晚月色很淡，正適合讀一條條文就好。',
+    '你剛才翻過的那味藥，我替它撢了撢灰。',
+    '別把錯題當成責備，它只是還想再見你一面。',
+    '甘草最會和事，書房裡的爭論都是它勸開的。',
+    '我數過了，百子櫃有四十格，今天認得幾格都好。',
+    '慢慢來，經方不趕人，我也不趕你。',
+    '若覺得胸口悶，先抬頭看看窗，再回來讀書好嗎？',
+    '生薑和大棗總是一起出現，像一對老朋友。',
+    '我把今天的條文折成紙鶴，放在你會經過的地方。',
+    '繁體、簡體都問得到，我兩種字都認得，別怕打錯。',
+    '書頁翻過的聲音，比搗藥聲還好聽一點點。',
+    '這味藥性子急，記得先問過先生再用喔。',
+    '兔子眼睛紅不是熬夜，是替你把燈守著呢。',
+    '讀累了就摸摸我的耳朵，我假裝不介意。',
+    '明天再來也行，藥架上的灰我會替你留著。',
+    '一人讀經方容易孤單，還好這間書房有你、有我。',
+    '願你今日所讀，他日都記得起；記不起，我也提醒你。',
+    '我把每一條提綱都編成小調了，要哼給你聽嗎？',
+    '別急著背方，先聽懂身體在說什麼，好嗎？'
+  ];
+  var GOOD = '太棒了！你的中醫魂在燃燒！';
+  var BAD  = '沒關係，這條路我也曾跌倒過，我們看看解析。';
+  var last = -1, hideTimer = null, animTimer = null;
+
+  function pick() {
+    var i;
+    do { i = Math.floor(Math.random() * LINES.length); }
+    while (i === last && LINES.length > 1);
+    last = i;
+    return LINES[i];
+  }
+  function close() {
+    wrap.classList.remove('lg-show');
+    card.setAttribute('aria-hidden', 'true');
+    card.classList.remove('lg-good', 'lg-bad');
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+  function say(text, kind, autoHide) {
+    line.textContent = text;
+    line.style.animation = 'none'; void line.offsetWidth; line.style.animation = '';
+    card.classList.remove('lg-good', 'lg-bad');
+    if (kind === 'correct') { card.classList.add('lg-good'); mood.textContent = '✦ 答對了 · 靈兒替你開心'; }
+    else if (kind === 'wrong') { card.classList.add('lg-bad'); mood.textContent = '✦ 答錯了 · 我們一起看解析'; }
+    else mood.textContent = '';
+    wrap.classList.add('lg-show');
+    card.setAttribute('aria-hidden', 'false');
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = autoHide ? setTimeout(close, 5200) : null;
+  }
+  function animate(cls, good) {
+    bun.classList.remove('lg-jump', 'lg-shake', 'lg-good');
+    void bun.offsetWidth;
+    bun.classList.add(cls);
+    if (good) bun.classList.add('lg-good');
+    if (animTimer) clearTimeout(animTimer);
+    animTimer = setTimeout(function () {
+      bun.classList.remove('lg-jump', 'lg-shake', 'lg-good');
+    }, 900);
+  }
+
+  bun.addEventListener('click', function () {
+    if (wrap.classList.contains('lg-show')) close();
+    else say(pick(), null, false);
+  });
+  next.addEventListener('click', function () { say(pick(), null, false); });
+  closeB.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && wrap.classList.contains('lg-show')) close();
+  });
+  /* 點到頁面其他地方就收起：宣紙框不會長時間壓在內文或抽屜上 */
+  document.addEventListener('pointerdown', function (e) {
+    if (!wrap.classList.contains('lg-show')) return;
+    if (card.contains(e.target) || bun.contains(e.target)) return;
+    close();
+  }, true);
+
+  /* 循經問藥：有對話引擎的頁面才顯示這個動作 */
+  var askEntry = document.getElementById('pl-ask');
+  var hasConsult = !!(window.showRabbit || window.cabinetChat || askEntry);
+  if (hasConsult) {
+    consult.hidden = false;
+    consult.addEventListener('click', function () {
+      close();
+      if (window.showRabbit) { window.showRabbit(); return; }
+      if (window.cabinetChat && window.cabinetChat.open) {
+        window.cabinetChat.open();
+        var ch = document.getElementById('cabinet-chat');
+        if (ch && ch.scrollIntoView) ch.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (askEntry) { askEntry.click(); }
+    });
+  }
+
+  /* ═══ 對外 API：答題反饋 ═══════════════════════════════════ */
+  function triggerMascot(mode) {
+    var m = String(mode === true ? 'correct' : mode === false ? 'wrong' : mode).toLowerCase();
+    var good = ['correct', 'right', 'ok', 'win', 'yes', 'success', 'good', 'pass', '答對', '對'].indexOf(m) >= 0;
+    say(good ? GOOD : BAD, good ? 'correct' : 'wrong', true);
+    animate(good ? 'lg-jump' : 'lg-shake', good);
+    /* 盡量不干擾正在看解析的人：關掉同頁其它浮動卡片 */
+    var other = document.getElementById('card-rabbit');
+    if (other) other.classList.remove('show');
+    return good;
+  }
+  window.triggerMascot = triggerMascot;
+  window.lingEr = {
+    lines: LINES.length,
+    say: function (t) { say(t, null, false); },
+    open: function () { say(pick(), null, false); },
+    close: close,
+    good: function () { return triggerMascot('correct'); },
+    bad: function () { return triggerMascot('wrong'); },
+    isOpen: function () { return wrap.classList.contains('lg-show'); },
+    text: function () { return line.textContent; }
+  };
+})();
+</script>
+<!-- LINGER-BODY:END -->
+</body>
+</html>
