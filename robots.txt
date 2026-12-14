@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://galaxymarttw-oss.github.io/jingfang-lab/sitemap.xml
