@@ -1,0 +1,17 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p app
+          unzip -o *.zip -d app
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add app
+          git commit -m "Unzip public version into app" || echo nothing
+          git push
