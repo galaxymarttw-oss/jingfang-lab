@@ -18,14 +18,9 @@ The Jingfang Study Room helps learners read the *Shanghan Lun* (《傷寒論》)
 - The herbal library includes Taiwanese herbs, She herbs, Dong herbs, and Miao herbs, cross-referenced with the medicinal names used in the classics.
 - Pulse waves are converted into audible sound ("listening to the pulse"), turning abstract pulse images into rhythms that can be heard again and again.
 
-### 1.2 Public and Full Versions
+### 1.2 One Version Only
 
-| Version | Purpose | Scope |
-| --- | --- | --- |
-| Public version | To be crawled by search engines so readers can find the work | Introduction pages and publishable passages and explanatory content |
-| Full version | For regular study use, hosted on WorkBuddy | All interactive features, as actually released |
-
-The actual functional differences between the public and full versions follow the product owner's confirmed list. Until that list is confirmed, developers must not move full-version features into the public version on their own initiative, nor remove crawlable content already in the public version.
+The Jingfang Study Room has one version only: what is public and what is complete are the same system, with no division into a public version and a full version. The GitHub introduction page and public pages exist so search engines can crawl them and readers can find the work; the learning features are those of that single version, and developers must not split it into two versions on their own initiative.
 
 ### 1.3 Target Users
 
@@ -200,7 +195,7 @@ Fields: id, pulse name, explanation, pulse-wave data source, conversion paramete
 
 - Missing values are left empty and shown on screen as "To be added"; placeholder data is never used as filler.
 - Every record keeps creation and modification history; collation changes are traceable to a person and a date.
-- The public version outputs only fields marked publishable; the publishable field scope is to be confirmed.
+- There is one version only; the publishable field scope is to be confirmed.
 
 ## 7. Teaching Disclaimer and Safety Boundaries
 
@@ -226,7 +221,7 @@ Where the companion or search encounters wording indicating a clear medical emer
 
 - **Speed**: passage pages and search results open smoothly on an ordinary mobile connection; the actual threshold in seconds is to be set after measurement, and no figure is claimed before then.
 - **Mobile**: mobile layout first, touch targets large enough, and no layout breakage when rotating between portrait and landscape.
-- **Crawlable public version**: public pages carry titles and description text, with sitemap and robots settings correct so search engines can index them; images must not substitute for the main text.
+- **Crawlable**: pages carry titles and description text, with sitemap and robots settings correct so search engines can index them; images must not substitute for the main text.
 - **Stable URLs**: public URLs are not changed arbitrarily; where change is unavoidable, redirects are kept.
 - **Accessibility**: images have alternative text, playback buttons have text labels, and colour is never the sole carrier of information (collation marks also carry an underline or symbol).
 - **Backup**: passage and collation data are backed up regularly; method and frequency are to be confirmed. Data must not exist only under a single platform account.
@@ -243,7 +238,7 @@ Where the companion or search encounters wording indicating a clear medical emer
 - [ ] Companion citations carry passage links and match the passage pages exactly; requests for diagnosis receive the disclaimer and a reminder to seek care.
 - [ ] The teaching disclaimer can be opened from all five main screens.
 - [ ] Enlarged type on mobile does not overflow; going back returns to the original list position.
-- [ ] The public version can be crawled by search engines (sitemap, robots, titles, and descriptions complete).
+- [ ] The pages can be crawled by search engines (sitemap, robots, titles, and descriptions complete).
 - [ ] Copied citations match the finalised format in 4.4 (marked to be confirmed until finalisation).
 
 ## 10. Out of Scope
@@ -266,7 +261,7 @@ This appendix maps the five capabilities — requirements analysis, PRD writing,
 | PRD writing | The functional, data, and acceptance definitions in this specification | This document and its version history |
 | Agent design | The reading companion's citation linking and safety boundaries (3.7, Chapter 7) | Companion specification and test records, to be confirmed |
 | Project delivery | The actual release and acceptance of character-by-character collation, the herbal library, and pulse listening | The checked results of the Chapter 9 acceptance list |
-| Product thinking | The teaching positioning, the public/full version division, and the safety boundaries | Decision records in Chapters 1, 7, and 8 |
+| Product thinking | The teaching positioning, one version only, and the safety boundaries | Decision records in Chapters 1, 7, and 8 |
 
 ### Agent Design Supplement (Reading Companion)
 
@@ -278,4 +273,4 @@ This appendix maps the five capabilities — requirements analysis, PRD writing,
 
 ### To Be Confirmed (to be filled in after the owner's finalisation)
 
-Passage-numbering system; base-edition fascicles for the *Jingui Yaolue*; punctuation rules; collation class labels; source of the Traditional–Simplified conversion table; companion model and scope; publishable field scope for the public version; backup method; emergency wording list.
+Passage-numbering system; base-edition fascicles for the *Jingui Yaolue*; punctuation rules; collation class labels; source of the Traditional–Simplified conversion table; companion model and scope; publishable field scope; backup method; emergency wording list.
