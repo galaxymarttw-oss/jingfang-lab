@@ -178,3 +178,104 @@ The passage-numbering system and chapter-title conventions are to be finalised a
 | id | Unique identifier, never reused |
 | Book / chapter | *Shanghan Lun* or *Jingui Yaolue*, and chapter title |
 | Passage number | Numbering system to be confirmed |
+| Original text | Transcribed character by character from the base edition, variant characters included |
+| Plain-language explanation | Teaching interpretation; may be empty, in which case the section is not shown |
+| Base edition and location | Edition name; fascicle, chapter, page |
+| Collation records | Character-level differences, class, source, note |
+| Related formulas | List of formula ids; may be empty |
+
+### 6.2 Formulas
+
+Fields: id, formula name, list of source passage ids, composition (medicinal id and the original dosage text), original decoction and administration text, notes. Dosages are stored as original text only and are never converted into modern dosage advice.
+
+### 6.3 Herbs
+
+Fields: id, name, aliases, category (Taiwanese / She / Dong / Miao; multiple allowed), correspondence with classical medicinal names, source attribution, folk record (may be empty; source required where present), related passage and formula ids.
+
+### 6.4 Pulse Images and Pulse Listening
+
+Fields: id, pulse name, explanation, pulse-wave data source, conversion parameters, and audio file or real-time synthesis method. A record with an empty source field must not be published for playback.
+
+### 6.5 Data Principles
+
+- Missing values are left empty and shown on screen as "To be added"; placeholder data is never used as filler.
+- Every record keeps creation and modification history; collation changes are traceable to a person and a date.
+- The public version outputs only fields marked publishable; the publishable field scope is to be confirmed.
+
+## 7. Teaching Disclaimer and Safety Boundaries
+
+### 7.1 Fixed Disclaimer
+
+The home page, passage pages, formula pages, herb pages, and the pulse-listening page must display, or offer one tap to open, the following statement:
+
+> This site is for the teaching of the Chinese medical classics. Its content is for study reference only; it does not diagnose, does not prescribe, and offers no personal medication advice. If you are unwell, please seek care from a qualified physician.
+
+### 7.2 Hard Boundaries
+
+- No determination of pattern or disease from symptoms a user describes.
+- No recommendation of formulas, medicinals, or dosages for personal use; classical formulas and medicinals are presented for study of the classics only.
+- When the companion receives requests for diagnosis or medication, it replies with the fixed teaching disclaimer and a reminder to seek medical care, without extending discussion of the individual's condition.
+- Folk herbal records are labelled separately from classical content, with no efficacy guarantees.
+- Pulse listening is a teaching illustration; it makes no claim to diagnose health status.
+
+### 7.3 Emergencies
+
+Where the companion or search encounters wording indicating a clear medical emergency, a message urging immediate medical care or calling the local emergency number takes priority; the emergency wording list and copy are to be confirmed by the owner.
+
+## 8. Non-Functional Requirements
+
+- **Speed**: passage pages and search results open smoothly on an ordinary mobile connection; the actual threshold in seconds is to be set after measurement, and no figure is claimed before then.
+- **Mobile**: mobile layout first, touch targets large enough, and no layout breakage when rotating between portrait and landscape.
+- **Crawlable public version**: public pages carry titles and description text, with sitemap and robots settings correct so search engines can index them; images must not substitute for the main text.
+- **Stable URLs**: public URLs are not changed arbitrarily; where change is unavoidable, redirects are kept.
+- **Accessibility**: images have alternative text, playback buttons have text labels, and colour is never the sole carrier of information (collation marks also carry an underline or symbol).
+- **Backup**: passage and collation data are backed up regularly; method and frequency are to be confirmed. Data must not exist only under a single platform account.
+
+## 9. Acceptance Checklist
+
+- [ ] Spot-checked passage originals match the base edition character by character; every difference is marked, with a source or "doubtful, pending further research".
+- [ ] Tapping a collation mark shows the base-edition character, the adopted character, and the note; where no note exists, "To be added" is shown.
+- [ ] Passage → formula → medicinal/herb → back to passage: all links work.
+- [ ] A common character finds passages written with variant characters, and a variant character finds them too.
+- [ ] All four herb categories can be browsed; a cross-category herb is stored once and found from each side.
+- [ ] Pulse listening plays, pauses, and replays, one recording at a time, with the teaching-illustration note attached.
+- [ ] Search results are grouped correctly with keywords highlighted; empty results are never fabricated.
+- [ ] Companion citations carry passage links and match the passage pages exactly; requests for diagnosis receive the disclaimer and a reminder to seek care.
+- [ ] The teaching disclaimer can be opened from all five main screens.
+- [ ] Enlarged type on mobile does not overflow; going back returns to the original list position.
+- [ ] The public version can be crawled by search engines (sitemap, robots, titles, and descriptions complete).
+- [ ] Copied citations match the finalised format in 4.4 (marked to be confirmed until finalisation).
+
+## 10. Out of Scope
+
+The following are outside this specification and must not be added by developers on their own initiative:
+
+- Diagnosis, pattern determination, personalised prescriptions, and dosage advice.
+- Online consultations, sale of medicinals or health products, and efficacy claims.
+- Public claims of unconfirmed counts of passages, herbs, or pulse images.
+- Publication of plain-language interpretations, folk efficacy claims, or pulse-wave data from unconfirmed sources.
+- Accounts, payment, and community features (subject to separate specification).
+
+## Appendix: Mapping to the Five-Capability Framework
+
+This appendix maps the five capabilities — requirements analysis, PRD writing, Agent design, project delivery, and product thinking — to the concrete work of this system, as a framework for development and review. **No self-scores are given**; items without evidence are marked "no evidence" and receive no score.
+
+| Framework | What it means in the Jingfang Study Room | Where the evidence lies |
+| --- | --- | --- |
+| Requirements analysis | The four barriers to reading the classics and the user stories (Chapter 2) | Chapter 2 of this specification; user feedback records |
+| PRD writing | The functional, data, and acceptance definitions in this specification | This document and its version history |
+| Agent design | The reading companion's citation linking and safety boundaries (3.7, Chapter 7) | Companion specification and test records, to be confirmed |
+| Project delivery | The actual release and acceptance of character-by-character collation, the herbal library, and pulse listening | The checked results of the Chapter 9 acceptance list |
+| Product thinking | The teaching positioning, the public/full version division, and the safety boundaries | Decision records in Chapters 1, 7, and 8 |
+
+### Agent Design Supplement (Reading Companion)
+
+- Role: a reading-companion teaching assistant that only helps learners understand the original text; it does not play the physician.
+- Input: the user's question and the context of the current passage.
+- Output: explanation plus passage links; quoted original text must match character by character.
+- Prohibited: diagnosis, prescriptions, dosages, and efficacy guarantees; when these arise, the fixed disclaimer is returned.
+- Verification: tested item by item against the companion items in Chapter 9, with test questions and results kept on record.
+
+### To Be Confirmed (to be filled in after the owner's finalisation)
+
+Passage-numbering system; base-edition fascicles for the *Jingui Yaolue*; punctuation rules; collation class labels; source of the Traditional–Simplified conversion table; companion model and scope; publishable field scope for the public version; backup method; emergency wording list.
