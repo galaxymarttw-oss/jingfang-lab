@@ -20,7 +20,7 @@ The Jingfang Study Room helps learners read the *Shanghan Lun* (《傷寒論》)
 
 ### 1.2 One Version Only
 
-The Jingfang Study Room has one version only: what is public and what is complete are the same system, with no division into a public version and a full version. The GitHub introduction page and public pages exist so search engines can crawl them and readers can find the work; the learning features are those of that single version, and developers must not split it into two versions on their own initiative.
+The Jingfang Study Room has one version only: what is public and what is complete are the same system, with no division into a public version and a full version. The GitHub introduction page and public pages exist so search engines can crawl them and readers can find the work; the learning features are those of that single version, and developers must not split it into two versions on their own initiative. The `sharecode` in a shared URL is only the hosting platform's access lock for static assets; it is not a feature tier or a version switch. Anyone holding the shared URL receives the same content and the same features.
 
 ### 1.3 Target Users
 
@@ -112,7 +112,7 @@ To be scheduled after confirmation: the full conversational scope of the interac
 
 ### 4.1 Base Editions
 
-- *Shanghan Lun*: the Song-dynasty Zhao Kaimei edition held by the National Palace Museum, Taipei; character-by-character collation takes this as the base text.
+- *Shanghan Lun*: the Song-dynasty Zhao Kaimei edition held by the National Palace Museum, Taipei; character-by-character collation takes this as the base text. As of 2026-11-16, all 398/398 passages have been collated character by character against images of the Museum's original (`T0-1_BASE_IMAGE_COLLATED`); the text carrier remains the Jicheng transcription rather than a fresh keying from the images, and this is stated on the site.
 - *Jingui Yaolue*: checked against a rare edition in the Museum's collection; the exact edition and fascicles adopted are to be entered here once the product owner confirms them.
 - Each passage record must state its base edition and corresponding location (fascicle / chapter / page, as organised in that edition).
 
