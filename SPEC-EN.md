@@ -62,7 +62,7 @@ To be scheduled after confirmation: the full conversational scope of the interac
 
 - Passages can be browsed by chapter, or opened directly from search results.
 - Each passage page shows at least: book title, chapter title, passage number (numbering system to be confirmed), original text, plain-language explanation (where available), and links to corresponding formulas.
-- Every character that differs from the base edition is marked individually (by underline, colour, or symbol — one method, used consistently site-wide). Tapping a marked character shows the base-edition character, the adopted character, and the collation note.
+- Every character that differs from the base edition is marked individually (by underline, colour, or symbol — one method, used consistently site-wide). The current site presents character-level collation badges and collation-note conclusions; the tappable panel showing the base-edition character, the adopted character, and the collation note is deferred / to be confirmed and must not be advertised as live until implemented.
 - Where no collation note exists, the page shows "Collation note to be added"; no authoritative-sounding explanation may be generated automatically.
 - Original text and plain-language explanation are visually distinct; the plain-language text is a teaching interpretation and must never be typeset as if it were the original.
 
@@ -106,14 +106,14 @@ To be scheduled after confirmation: the full conversational scope of the interac
 - When the companion answers a study question, it links back to the passage pages: whichever passage it cites, that passage's link is attached.
 - The companion must not answer questions of personal diagnosis or medication; such questions are handled as set out in Chapter 7, with a reminder to seek medical care.
 - Passage text quoted by the companion must match the original on the passage page exactly; rewritten text must never pass as the original.
-- The companion's model, prompts, and knowledge scope are to be confirmed. Until then, the interface must label the companion as a study aid, with the original text prevailing.
+- The companion's model, prompts, and knowledge scope are to be confirmed; the companion is not yet live. When it goes live, the interface must label it as a study aid, with the original text prevailing. Until then it must not be presented in navigation or publicity as an existing feature.
 
 ## 4. Collation Specification
 
 ### 4.1 Base Editions
 
 - *Shanghan Lun*: the Song-dynasty Zhao Kaimei edition held by the National Palace Museum, Taipei; character-by-character collation takes this as the base text. As of 2026-11-16, all 398/398 passages have been collated character by character against images of the Museum's original (`T0-1_BASE_IMAGE_COLLATED`); the text carrier remains the Jicheng transcription rather than a fresh keying from the images, and this is stated on the site.
-- *Jingui Yaolue*: checked against a rare edition in the Museum's collection; the exact edition and fascicles adopted are to be entered here once the product owner confirms them.
+- *Jingui Yaolue*: rare-book fascicle 5 at the National Palace Museum (shelfmark P3K011607). Currently 247 formulas carry the Palace-Museum collation badge (242 unique formulas plus 5 repeated names). A further 12 records have been checked on site and logged either as "no composition / not found / no such formula in the edition" or as unnamed "alternative prescription" / contraindication passages; they are not claimed as character-for-character matches.
 - Each passage record must state its base edition and corresponding location (fascicle / chapter / page, as organised in that edition).
 
 ### 4.2 Character-by-Character Collation Rules
@@ -126,7 +126,7 @@ To be scheduled after confirmation: the full conversational scope of the interac
 
 ### 4.3 Marking Textual Variants
 
-- Each passage page provides a "Textual variants" section listing, item by item: position (which character or word), base-edition character, other-edition character, name of the other edition, whether it is adopted, and the reason.
+- The "Textual variants" section (listing position, base-edition character, other-edition character, name of the other edition, whether adopted, and the reason) is deferred / to be confirmed. The current site presents collation-note conclusions, with substantive variants stated side by side and the base text left unchanged.
 - Where there is no variant, the section states "Consistent with the base edition" rather than being left blank to invite misunderstanding.
 
 ### 4.4 Citation Format
