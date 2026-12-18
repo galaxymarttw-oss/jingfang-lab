@@ -224,7 +224,7 @@ Where the companion or search encounters wording indicating a clear medical emer
 - **Crawlable**: pages carry titles and description text, with sitemap and robots settings correct so search engines can index them; images must not substitute for the main text.
 - **Stable URLs**: public URLs are not changed arbitrarily; where change is unavoidable, redirects are kept.
 - **Accessibility**: images have alternative text, playback buttons have text labels, and colour is never the sole carrier of information (collation marks also carry an underline or symbol).
-- **Backup**: passage and collation data are backed up regularly; method and frequency are to be confirmed. Data must not exist only under a single platform account.
+- **Backup**: current practice is to copy files to `backup/pre_<topic>_<date>/` before changes and to produce a desktop completion report (`Jingfang Study Room_<topic>_<YYYYMMDD>.md`; `Herb-15 collation batch N report_<YYYYMMDD>.md`). A scheduled frequency remains to be confirmed. Data must not exist only under a single platform account.
 
 ## 9. Acceptance Checklist
 
@@ -273,4 +273,4 @@ This appendix maps the five capabilities — requirements analysis, PRD writing,
 
 ### To Be Confirmed (to be filled in after the owner's finalisation)
 
-Passage-numbering system; base-edition fascicles for the *Jingui Yaolue*; punctuation rules; collation class labels; source of the Traditional–Simplified conversion table; companion model and scope; publishable field scope; backup method; emergency wording list.
+Passage-numbering system (current practice: Song-edition passage numbers alongside teaching-material numbers); punctuation rules; collation class labels; Traditional–Simplified conversion table (source confirmed as OpenCC, 2,606 mappings; documentation pending); companion model and scope (not yet live); publishable field scope; backup schedule; emergency wording list.
