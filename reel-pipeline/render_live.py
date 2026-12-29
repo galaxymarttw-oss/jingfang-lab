@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """真人演出 × 古籍意象交錯剪輯（漢代場景 × 明劇美學）
-單一資料源：scenes.json；片尾固定署名 origin: 我把中醫玩活了 經方研習室
+單一資料源：scenes.json；片尾固定署名 我把中醫玩活了 經方研習室
 美學：低飽和、青灰暗部、琥珀燭光、克制留白、宋體＋朱印、35mm 顆粒
 用法：python3 render_live.py --out <path.mp4>
 """
@@ -118,7 +118,7 @@ def footer(d, origin=True):
     d.text((46, 1268), '純教學 · 不診斷、不開方、不給個人劑量', font=font(19),
            fill=rgba(PAPER, 175))
     if origin:
-        d.text((46, 1298), 'origin: 我把中醫玩活了 經方研習室', font=font(21, bold=True),
+        d.text((46, 1298), '我把中醫玩活了 經方研習室', font=font(21, bold=True),
                fill=rgba(GOLD, 235))
 
 
@@ -220,7 +220,7 @@ def make_overlays(tmp, S):
         text_block(d, m2, 90, 624, W - 180, font(40, serif=True, bold=True),
                    rgba(PAPER), line_gap=8, align='center')
         d.line([(130, 714), (W - 130, 714)], fill=rgba(SEAL, 190), width=2)
-        d.text((112, 740), 'origin: 我把中醫玩活了 經方研習室', font=font(24, bold=True),
+        d.text((112, 740), '我把中醫玩活了 經方研習室', font=font(24, bold=True),
                fill=rgba(GOLD))
         text_block(d, 'jingfang-classic-lab.app.workbuddy.host/?sharecode=PETC3VUOLA',
                    80, 804, W - 160, font(15), rgba(PAPER, 210), line_gap=6, align='center')
