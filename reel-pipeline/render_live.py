@@ -130,9 +130,9 @@ def make_overlays(tmp, S):
         vignette(d, 150)
         header(d, S['act'], S['title'], S['jing'])
         d.line([(46, 946), (W - 46, 946)], fill=rgba(GOLD, 110), width=1)
-        text_block(d, '疫氣流行', 46, 978, W - 92, font(48, serif=True, bold=True),
+        text_block(d, '張家兩百多口', 46, 978, W - 92, font(48, serif=True, bold=True),
                    rgba(PAPER), line_gap=10, align='center', stroke=1, stroke_fill=(0, 0, 0, 150))
-        text_block(d, '族中十亡其七', 46, 1080, W - 92, font(44, serif=True, bold=True),
+        text_block(d, '不到十年，走了七成', 46, 1080, W - 92, font(42, serif=True, bold=True),
                    rgba(GOLD), line_gap=10, align='center', stroke=1, stroke_fill=(0, 0, 0, 150))
         footer(d, False)
     jobs.append(('ov1.png', f1))
@@ -140,7 +140,7 @@ def make_overlays(tmp, S):
     def f2(d):
         vignette(d); header(d, S['act'], S['title'], S['jing'])
         speaker(d, '張仲景')
-        caption(d, '傷寒之病，救之宜早\n宜辨經，不可紊', 46)
+        caption(d, '不能再靠猜了\n藥用錯，就是一條命', 44)
         footer(d)
     jobs.append(('ov2.png', f2))
 
@@ -164,14 +164,14 @@ def make_overlays(tmp, S):
     def f4(d):
         vignette(d); header(d, S['act'], S['title'], S['jing'])
         speaker(d, '孫思邈')
-        caption(d, '先生此書若成\n天下蒼生免於半數之死', 44)
+        caption(d, '救命的關鍵不是方\n是先把人分到哪一經', 42)
         footer(d)
     jobs.append(('ov4.png', f4))
 
     def f5(d):
         vignette(d); header(d, S['act'], S['title'], S['jing'])
         speaker(d, '張仲景')
-        caption(d, '傷寒有六經\n太陽之為病，脈浮，頭項強痛而惡寒', 39)
+        caption(d, '傷寒分六經\n先講第一關：太陽', 44)
         footer(d)
     jobs.append(('ov5.png', f5))
 
