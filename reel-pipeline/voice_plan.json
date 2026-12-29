@@ -1,14 +1,14 @@
 {
  "act": 1,
- "total": 34.68,
+ "total": 46.0,
  "lead": 0.25,
  "seg_durs": [
-  3.71,
-  4.84,
-  4.81,
-  5.03,
-  6.56,
-  4.48,
+  6.08,
+  9.1,
+  8.53,
+  5.36,
+  6.8,
+  4.88,
   2.4,
   2.6
  ],
@@ -16,56 +16,56 @@
   {
    "ov": 0,
    "role": "旁白",
-   "text": "疫氣流行，族中十亡其七。",
+   "text": "那年鬧疫，張家兩百多口，不到十年走了七成，十個裡有七個是傷寒。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line0.mp3",
    "start": 0.25,
-   "dur": 3.29
+   "dur": 5.76
   },
   {
    "ov": 1,
    "role": "張仲景",
-   "text": "傷寒之病，救之宜早，宜辨經，不可紊。",
+   "text": "不能再靠猜了。同樣發燒，有人怕冷、有人不怕，藥用錯就是一條命。我要把怎麼分辨寫下來。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line1.mp3",
-   "start": 3.96,
-   "dur": 4.42
+   "start": 6.33,
+   "dur": 8.78
   },
   {
    "ov": 2,
    "role": "旁白",
-   "text": "太陽之為病，脈浮，頭項強痛而惡寒。",
+   "text": "他寫的第一條很簡單：脈浮、後頸僵硬頭痛、怕冷。三件事一起出現，就先當太陽病看。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line2.mp3",
-   "start": 8.8,
-   "dur": 4.39
+   "start": 15.43,
+   "dur": 8.21
   },
   {
    "ov": 3,
    "role": "孫思邈",
-   "text": "先生此書若成，天下蒼生免於半數之死。",
+   "text": "後世行醫的人才懂，救命的關鍵不是方，是先把人分到哪一經。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line3.mp3",
-   "start": 13.61,
-   "dur": 4.61
+   "start": 23.96,
+   "dur": 5.04
   },
   {
    "ov": 4,
    "role": "張仲景",
-   "text": "傷寒有六經。太陽之為病，脈浮，頭項強痛而惡寒。",
+   "text": "我把傷寒分成六經，今天先講第一關。太陽這關沒看清楚，後面全亂。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line4.mp3",
-   "start": 18.64,
-   "dur": 6.14
+   "start": 29.32,
+   "dur": 6.48
   },
   {
    "ov": 5,
    "role": "旁白",
-   "text": "浮強惡寒太陽先，項背強痛首當前。",
+   "text": "記一句就夠：浮強惡寒太陽先，項背強痛首當前。",
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line5.mp3",
-   "start": 25.2,
-   "dur": 4.06
+   "start": 36.12,
+   "dur": 4.56
   }
  ]
 }
