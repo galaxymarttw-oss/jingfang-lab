@@ -286,7 +286,7 @@ def main():
         sub = 0
         cyc = PER_OV[i % len(PER_OV)]
         while left > 0.05:
-            step = min(left, 1.6 + (sub % 2) * 0.5)
+            step = min(left, 2.2 if sub % 2 == 0 else 1.1)
             src = cyc[sub % len(cyc)]
             ss = 0.2 + (sub % 3) * 0.7
             seg = str(tmp / f'seg{k}.mp4')
