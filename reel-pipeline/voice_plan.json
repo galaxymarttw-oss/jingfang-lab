@@ -1,0 +1,71 @@
+{
+ "act": 1,
+ "total": 34.68,
+ "lead": 0.25,
+ "seg_durs": [
+  3.71,
+  4.84,
+  4.81,
+  5.03,
+  6.56,
+  4.48,
+  2.4,
+  2.6
+ ],
+ "lines": [
+  {
+   "ov": 0,
+   "role": "旁白",
+   "text": "疫氣流行，族中十亡其七。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line0.mp3",
+   "start": 0.25,
+   "dur": 3.29
+  },
+  {
+   "ov": 1,
+   "role": "張仲景",
+   "text": "傷寒之病，救之宜早，宜辨經，不可紊。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line1.mp3",
+   "start": 3.96,
+   "dur": 4.42
+  },
+  {
+   "ov": 2,
+   "role": "旁白",
+   "text": "太陽之為病，脈浮，頭項強痛而惡寒。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line2.mp3",
+   "start": 8.8,
+   "dur": 4.39
+  },
+  {
+   "ov": 3,
+   "role": "孫思邈",
+   "text": "先生此書若成，天下蒼生免於半數之死。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line3.mp3",
+   "start": 13.61,
+   "dur": 4.61
+  },
+  {
+   "ov": 4,
+   "role": "張仲景",
+   "text": "傷寒有六經。太陽之為病，脈浮，頭項強痛而惡寒。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line4.mp3",
+   "start": 18.64,
+   "dur": 6.14
+  },
+  {
+   "ov": 5,
+   "role": "旁白",
+   "text": "浮強惡寒太陽先，項背強痛首當前。",
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line5.mp3",
+   "start": 25.2,
+   "dur": 4.06
+  }
+ ]
+}
