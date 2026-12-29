@@ -1,0 +1,77 @@
+name: render-theater
+on:
+  workflow_dispatch:
+    inputs:
+      act:
+        description: '幕次 1-20，或填 all 一次產出二十幕'
+        required: false
+        default: '1'
+      fps:
+        description: '幀率（建議 15）'
+        required: false
+        default: '15'
+      mode:
+        description: 'live（真人演出×古籍交錯，需 live/ 素材）或 cards（文字卡片版）'
+        required: false
+        default: 'live'
+      voice:
+        description: 'tts（edge-tts 免費繁中神經語音）或 none（靜音）'
+        required: false
+        default: 'tts'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CJK fonts, ffmpeg, Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          pip install -q pillow imageio-ffmpeg edge-tts
+          fc-list :lang=zh | head -5
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Install puppeteer-core
+        run: npm install --no-save puppeteer-core
+      - name: Render act
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          ACT: ${{ inputs.act }}
+          FPS: ${{ inputs.fps }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          mkdir -p out
+          if [ "$MODE" = "live" ]; then
+            if [ ! -f "reel-pipeline/live/act${ACT}-zhang.mp4" ]; then
+              echo "::error::act ${ACT} 尚無真人素材 reel-pipeline/live/act${ACT}-*.mp4"
+              exit 1
+            fi
+            if [ "$VOICE" = "tts" ]; then
+              python3 reel-pipeline/tts.py --act "$ACT"
+              python3 reel-pipeline/render_live.py --act "$ACT" --out "out/theater-act-${ACT}-voiced.mp4"
+            else
+              python3 reel-pipeline/render_live.py --act "$ACT" --silent --out "out/theater-act-${ACT}-live.mp4"
+            fi
+          elif [ "$ACT" = "all" ]; then
+            for i in $(seq 1 20); do
+              node reel-pipeline/render.mjs --act "$i" --fps "$FPS" --out "out/theater-act-$i.mp4"
+            done
+          else
+            node reel-pipeline/render.mjs --act "$ACT" --fps "$FPS" --out "out/theater-act-$ACT.mp4"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theater-videos
+          path: out/*.mp4
+          if-no-files-found: error
