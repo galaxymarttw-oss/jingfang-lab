@@ -252,6 +252,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--act', default='1')
+    ap.add_argument('--silent', action='store_true', help='不混入配音')
     args = ap.parse_args()
     S = json.loads((HERE / 'scenes.json').read_text(encoding='utf-8'))[int(args.act) - 1]
     live = HERE / 'live'
@@ -259,36 +260,79 @@ def main():
     tmp.mkdir(parents=True, exist_ok=True)
     ovs = make_overlays(tmp, S)
 
-    # 快切分鏡：真人 ↔ 古籍意象交錯
-    plan = [
-        ('act1-zhang.mp4', 0.0, 1.7, ovs[0]),
-        ('act1-zhang.mp4', 1.7, 3.6, ovs[1]),
-        ('act1-folio.mp4', 0.2, 2.4, ovs[2]),
-        ('act1-sun.mp4', 0.2, 2.4, ovs[3]),
-        ('act1-zhang.mp4', 2.4, 4.7, ovs[4]),
-        ('act1-folio.mp4', 2.4, 4.5, ovs[5]),
-        ('act1-sun.mp4', 2.4, 4.8, ovs[6]),
-        ('act1-folio.mp4', 3.0, 6.4, ovs[7]),
+    vplan = None
+    vp = HERE / 'voice_plan.json'
+    if not args.silent and vp.exists():
+        v = json.loads(vp.read_text(encoding='utf-8'))
+        if str(v.get('act')) == str(args.act):
+            vplan = v
+    durs = vplan['seg_durs'] if vplan else [1.7, 1.9, 2.2, 2.2, 2.3, 2.1, 2.4, 2.28]
+
+    # 每段字幕內做 1.6–2.1s 快切；鏡頭依說話角色對齊，穿插古籍意象
+    PER_OV = [
+        ['act1-zhang.mp4', 'act1-folio.mp4'],                       # 鉤子
+        ['act1-zhang.mp4', 'act1-folio.mp4', 'act1-zhang.mp4'],     # 張仲景
+        ['act1-folio.mp4', 'act1-zhang.mp4', 'act1-folio.mp4'],     # 古籍逐字
+        ['act1-sun.mp4', 'act1-folio.mp4', 'act1-sun.mp4'],         # 孫思邈
+        ['act1-zhang.mp4', 'act1-sun.mp4', 'act1-zhang.mp4'],       # 張仲景
+        ['act1-folio.mp4', 'act1-zhang.mp4'],                       # 口訣
+        ['act1-sun.mp4', 'act1-folio.mp4'],                         # 隨堂一問
+        ['act1-folio.mp4', 'act1-zhang.mp4'],                       # 片尾
     ]
     segs = []
-    for i, (src, ss, to, ov) in enumerate(plan):
-        dur = round(to - ss, 3)
-        seg = str(tmp / f'seg{i}.mp4')
-        run([FFMPEG, '-y', '-loglevel', 'error', '-ss', str(ss), '-t', str(dur),
-             '-i', str(live / src), '-loop', '1', '-i', ov,
-             '-filter_complex',
-             f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},'
-             f'fps={FPS},setsar=1,{GRADE}[v0];'
-             f'[v0][1:v]overlay=0:0:shortest=1,format=yuv420p[v]',
-             '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', seg])
-        segs.append(seg)
+    k = 0
+    for i, dur in enumerate(durs):
+        left = dur
+        sub = 0
+        cyc = PER_OV[i % len(PER_OV)]
+        while left > 0.05:
+            step = min(left, 1.6 + (sub % 2) * 0.5)
+            src = cyc[sub % len(cyc)]
+            ss = 0.2 + (sub % 3) * 0.7
+            seg = str(tmp / f'seg{k}.mp4')
+            run([FFMPEG, '-y', '-loglevel', 'error', '-ss', str(ss), '-t', str(round(step, 3)),
+                 '-i', str(live / src), '-loop', '1', '-i', ovs[i],
+                 '-filter_complex',
+                 f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},'
+                 f'fps={FPS},setsar=1,{GRADE}[v0];'
+                 f'[v0][1:v]overlay=0:0:shortest=1,format=yuv420p[v]',
+                 '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', seg])
+            segs.append(seg)
+            left -= step
+            sub += 1
+            k += 1
 
     lst = tmp / 'list.txt'
     lst.write_text('\n'.join(f"file '{p}'" for p in segs), encoding='utf-8')
+    silent_mp4 = str(tmp / 'silent.mp4')
     run([FFMPEG, '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst),
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
-         '-movflags', '+faststart', args.out])
-    print('OK', args.out, os.path.getsize(args.out))
+         '-movflags', '+faststart', silent_mp4])
+
+    if not vplan:
+        os.replace(silent_mp4, args.out)
+        print('OK (silent)', args.out, os.path.getsize(args.out))
+        return
+
+    # 配音對軸混音：模型原生亂語音軌已剔除，只留神經語音台詞
+    cmd = [FFMPEG, '-y', '-loglevel', 'error', '-i', silent_mp4]
+    for ln in vplan['lines']:
+        cmd += ['-i', str(HERE / ln['file'])]
+    parts, labels = [], []
+    for idx, ln in enumerate(vplan['lines'], 1):
+        ms = int(round(ln['start'] * 1000))
+        parts.append(f'[{idx}:a]adelay={ms}|{ms},volume=1.12[a{idx}]')
+        labels.append(f'[a{idx}]')
+    total = vplan['total']
+    parts.append(''.join(labels) + f'amix=inputs={len(labels)}:duration=longest:normalize=0,'
+                 'alimiter=limit=0.92,apad,atrim=0:' + str(total) +
+                 f',afade=t=in:st=0:d=0.15,afade=t=out:st={round(total-0.4,3)}:d=0.4[aout]')
+    cmd += ['-filter_complex', ';'.join(parts),
+            '-map', '0:v', '-map', '[aout]', '-c:v', 'copy',
+            '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
+            '-movflags', '+faststart', args.out]
+    run(cmd)
+    print('OK (voiced)', args.out, os.path.getsize(args.out), 'dur=', total)
 
 
 if __name__ == '__main__':
