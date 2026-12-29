@@ -53,12 +53,15 @@ jobs:
         run: |
           mkdir -p out
           if [ "$MODE" = "live" ]; then
+            # 由劇照現場產 8 支運鏡鏡頭（*.mp4 被 .gitignore 排除，不進倉庫）
+            python3 reel-pipeline/make_still_clips.py
             if [ ! -f "reel-pipeline/live/act${ACT}-zhang.mp4" ]; then
               echo "::error::act ${ACT} 尚無真人素材 reel-pipeline/live/act${ACT}-*.mp4"
               exit 1
             fi
             if [ "$VOICE" = "tts" ]; then
-              python3 reel-pipeline/tts.py --act "$ACT"
+              # 沿用倉庫內的語音檔與時間軸，字幕與配音稿保證同源
+              python3 reel-pipeline/tts.py --act "$ACT" --no-synth
               python3 reel-pipeline/render_live.py --act "$ACT" --out "out/theater-act-${ACT}-voiced.mp4"
             else
               python3 reel-pipeline/render_live.py --act "$ACT" --silent --out "out/theater-act-${ACT}-live.mp4"

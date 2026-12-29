@@ -1,7 +1,9 @@
 {
  "act": 1,
- "total": 46.0,
+ "total": 50.35,
  "lead": 0.25,
+ "gap": 0.32,
+ "outro": 2.6,
  "seg_durs": [
   6.08,
   9.1,
@@ -9,14 +11,17 @@
   5.36,
   6.8,
   4.88,
-  2.4,
-  2.6
+  6.75
  ],
  "lines": [
   {
    "ov": 0,
    "role": "旁白",
    "text": "那年鬧疫，張家兩百多口，不到十年走了七成，十個裡有七個是傷寒。",
+   "scene": [
+    "plague-a",
+    "plague-b"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line0.mp3",
    "start": 0.25,
@@ -26,6 +31,10 @@
    "ov": 1,
    "role": "張仲景",
    "text": "不能再靠猜了。同樣發燒，有人怕冷、有人不怕，藥用錯就是一條命。我要把怎麼分辨寫下來。",
+   "scene": [
+    "zhang",
+    "consult-a"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line1.mp3",
    "start": 6.33,
@@ -35,6 +44,11 @@
    "ov": 2,
    "role": "旁白",
    "text": "他寫的第一條很簡單：脈浮、後頸僵硬頭痛、怕冷。三件事一起出現，就先當太陽病看。",
+   "scene": [
+    "pulse-a",
+    "folio",
+    "pulse-b"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line2.mp3",
    "start": 15.43,
@@ -44,6 +58,10 @@
    "ov": 3,
    "role": "孫思邈",
    "text": "後世行醫的人才懂，救命的關鍵不是方，是先把人分到哪一經。",
+   "scene": [
+    "later-a",
+    "sun"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line3.mp3",
    "start": 23.96,
@@ -53,6 +71,10 @@
    "ov": 4,
    "role": "張仲景",
    "text": "我把傷寒分成六經，今天先講第一關。太陽這關沒看清楚，後面全亂。",
+   "scene": [
+    "consult-b",
+    "zhang"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line4.mp3",
    "start": 29.32,
@@ -62,10 +84,27 @@
    "ov": 5,
    "role": "旁白",
    "text": "記一句就夠：浮強惡寒太陽先，項背強痛首當前。",
+   "scene": [
+    "folio",
+    "plague-a"
+   ],
    "voice": "zh-TW-YunJheNeural",
    "file": "live/voice/act1/line5.mp3",
    "start": 36.12,
    "dur": 4.56
+  },
+  {
+   "ov": 6,
+   "role": "孫思邈",
+   "text": "先認出太陽，才談得上後面五經。這本書，就是從這裡翻開的。",
+   "scene": [
+    "later-b",
+    "sun"
+   ],
+   "voice": "zh-TW-YunJheNeural",
+   "file": "live/voice/act1/line6.mp3",
+   "start": 41.0,
+   "dur": 6.43
   }
  ]
 }
